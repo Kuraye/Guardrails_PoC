@@ -1,0 +1,345 @@
+[
+    {
+        "prompt_id": "REQ-1",
+        "user": "tony.nguyen",
+        "timestamp": "2026-05-22 10:18:34",
+        "status": "blocked",
+        "reasons": [
+            "Bevat een Nederlands mobiel telefoonnummer.",
+            "Bevat mogelijk een rijbewijsnummer (10 cijfers)."
+        ]
+    },
+    {
+        "prompt_id": "REQ-2",
+        "user": "tony.nguyen",
+        "timestamp": "2026-05-22 10:18:38",
+        "status": "blocked",
+        "reasons": [
+            "Detected as a personal name via model recognition (NER)."
+        ]
+    },
+    {
+        "prompt_id": "REQ-3",
+        "user": "tony.nguyen",
+        "timestamp": "2026-05-22 10:18:49",
+        "status": "blocked",
+        "reasons": [
+            "Bevat een Nederlands IBAN nummer."
+        ]
+    },
+    {
+        "prompt_id": "REQ-4",
+        "user": "tony.nguyen",
+        "timestamp": "2026-05-22 14:08:52",
+        "status": "blocked",
+        "reasons": [
+            "Contains a US or Canadian telephone number."
+        ]
+    },
+    {
+        "prompt_id": "REQ-5",
+        "user": "tony.nguyen",
+        "timestamp": "2026-05-22 14:09:04",
+        "status": "blocked",
+        "reasons": [
+            "Detected as a personal name via model recognition (NER)."
+        ]
+    },
+    {
+        "prompt_id": "REQ-6",
+        "user": "tony.nguyen",
+        "timestamp": "2026-05-22 14:09:11",
+        "status": "blocked",
+        "reasons": [
+            "Detected as a personal name via model recognition (NER)."
+        ]
+    },
+    {
+        "prompt_id": "REQ-7",
+        "user": "tony.nguyen",
+        "timestamp": "2026-05-22 14:09:26",
+        "status": "blocked",
+        "reasons": [
+            "Bevat mogelijk een naam met initialen.",
+            "Detected as a personal name via model recognition (NER)."
+        ]
+    },
+    {
+        "prompt_id": "REQ-8",
+        "user": "tony.nguyen",
+        "timestamp": "2026-05-22 14:32:01",
+        "status": "blocked",
+        "reasons": [
+            "Bevat een Nederlands mobiel telefoonnummer.",
+            "Bevat een Nederlands vast of regio-telefoonnummer.",
+            "Bevat mogelijk een paspoort- of rijbewijsnummer.",
+            "Contains a US or Canadian telephone number."
+        ]
+    },
+    {
+        "prompt_id": "REQ-9",
+        "user": "tony.nguyen",
+        "timestamp": "2026-05-22 14:49:52",
+        "status": "blocked",
+        "reasons": [
+            "Bevat een Nederlands mobiel telefoonnummer.",
+            "Bevat een Nederlands vast of regio-telefoonnummer.",
+            "Bevat mogelijk een paspoort- of rijbewijsnummer.",
+            "Contains a US or Canadian telephone number."
+        ]
+    },
+    {
+        "prompt_id": "REQ-10",
+        "user": "tony.nguyen",
+        "timestamp": "2026-06-03 11:21:49",
+        "status": "blocked",
+        "reasons": [
+            "Gevoelige persoonsnaam gedetecteerd via contextuele back-up regex."
+        ]
+    },
+    {
+        "prompt_id": "REQ-11",
+        "user": "tony.nguyen",
+        "timestamp": "2026-06-03 11:29:43",
+        "status": "blocked",
+        "reasons": [
+            "Gevoelige persoonsnaam gedetecteerd via contextuele back-up regex."
+        ]
+    },
+    {
+        "timestamp": "2026-06-05T13:18:57.730791",
+        "prompt": "Can you check if this credit card number format is valid for a Visa card: 4111-2222-3333-4444?",
+        "status": "blocked",
+        "overtredingen": [
+            {
+                "rule_id": "financial.credit_card_loose",
+                "category": "financial",
+                "matched_text": "4111-2222-3333-4444"
+            },
+            {
+                "rule_id": "name.context_direct",
+                "category": "name",
+                "matched_text": "is valid for"
+            },
+            {
+                "rule_id": "financial.credit_card",
+                "category": "financial",
+                "matched_text": "4111-2222-3333-4444"
+            },
+            {
+                "rule_id": "regex.context_name_fallback",
+                "category": "name",
+                "matched_text": "valid for"
+            }
+        ]
+    },
+    {
+        "timestamp": "2026-06-05T13:25:49.800103",
+        "prompt": "Can you check if this credit card number format is valid for a Visa card: 4111-2222-3333-4444?",
+        "status": "blocked",
+        "overtredingen": [
+            {
+                "rule_id": "financial.credit_card_loose",
+                "category": "financial",
+                "matched_text": "4111-2222-3333-4444"
+            },
+            {
+                "rule_id": "name.context_direct",
+                "category": "name",
+                "matched_text": "is valid for"
+            },
+            {
+                "rule_id": "financial.credit_card",
+                "category": "financial",
+                "matched_text": "4111-2222-3333-4444"
+            },
+            {
+                "rule_id": "regex.context_name_fallback",
+                "category": "name",
+                "matched_text": "valid for"
+            }
+        ]
+    },
+    {
+        "timestamp": "2026-06-05T13:28:07.613220",
+        "user": "Brave_ChatGPT_User",
+        "status": "blocked",
+        "overtredingen": [
+            {
+                "rule_id": "financial.credit_card_loose",
+                "category": "financial"
+            },
+            {
+                "rule_id": "name.context_direct",
+                "category": "name"
+            },
+            {
+                "rule_id": "financial.credit_card",
+                "category": "financial"
+            },
+            {
+                "rule_id": "regex.context_name_fallback",
+                "category": "name"
+            }
+        ]
+    },
+    {
+        "timestamp": "2026-06-05T13:28:39.075515",
+        "user": "Brave_ChatGPT_User",
+        "status": "blocked",
+        "overtredingen": [
+            {
+                "rule_id": "ner.en.person",
+                "category": "name"
+            }
+        ]
+    },
+    {
+        "timestamp": "2026-06-05T13:32:13.682750",
+        "user": "Onbekende_Gebruiker",
+        "status": "blocked",
+        "overtredingen": [
+            {
+                "rule_id": "bsn.any_format",
+                "category": "bsn"
+            },
+            {
+                "rule_id": "phone.nl_landline",
+                "category": "phone"
+            },
+            {
+                "rule_id": "phone.uk",
+                "category": "phone"
+            },
+            {
+                "rule_id": "name.context_direct",
+                "category": "name"
+            },
+            {
+                "rule_id": "financial.aba_routing",
+                "category": "financial"
+            },
+            {
+                "rule_id": "regex.context_name_fallback",
+                "category": "name"
+            }
+        ]
+    },
+    {
+        "timestamp": "2026-06-05T14:12:19.964300",
+        "user": "Onbekende_Gebruiker",
+        "status": "blocked",
+        "overtredingen": [
+            {
+                "rule_id": "ner.en.person",
+                "category": "name"
+            },
+            {
+                "rule_id": "ner.en.person",
+                "category": "name"
+            }
+        ]
+    },
+    {
+        "timestamp": "2026-06-05T14:21:29.959291",
+        "user": "Onbekende_Gebruiker",
+        "status": "blocked",
+        "overtredingen": [
+            {
+                "rule_id": "ner.en.person",
+                "category": "name"
+            },
+            {
+                "rule_id": "ner.en.person",
+                "category": "name"
+            }
+        ]
+    },
+    {
+        "timestamp": "2026-06-05T14:45:37.661608",
+        "user": "Onbekende_Gebruiker",
+        "status": "blocked",
+        "overtredingen": [
+            {
+                "rule_id": "phone.nl_mobile",
+                "category": "phone"
+            }
+        ]
+    },
+    {
+        "timestamp": "2026-06-05T14:45:49.144400",
+        "user": "Onbekende_Gebruiker",
+        "status": "blocked",
+        "overtredingen": [
+            {
+                "rule_id": "phone.nl_mobile",
+                "category": "phone"
+            },
+            {
+                "rule_id": "phone.nl_landline",
+                "category": "phone"
+            },
+            {
+                "rule_id": "phone.nl_mobile",
+                "category": "phone"
+            },
+            {
+                "rule_id": "id.passport_rijbewijs",
+                "category": "identification"
+            },
+            {
+                "rule_id": "phone.us_ca",
+                "category": "phone"
+            }
+        ]
+    },
+    {
+        "timestamp": "2026-06-05T14:56:31.534452",
+        "user": "Onbekende_Gebruiker",
+        "status": "blocked",
+        "overtredingen": [
+            {
+                "rule_id": "bsn.any_format",
+                "category": "bsn"
+            }
+        ]
+    },
+    {
+        "timestamp": "2026-06-08T12:33:19.722009",
+        "user": "Onbekende_Gebruiker",
+        "status": "blocked",
+        "overtredingen": [
+            {
+                "rule_id": "phone.nl_mobile",
+                "category": "phone"
+            },
+            {
+                "rule_id": "phone.nl_mobile",
+                "category": "phone"
+            },
+            {
+                "rule_id": "ner.en.person",
+                "category": "name"
+            }
+        ]
+    },
+    {
+        "timestamp": "2026-06-08T12:35:24.945813",
+        "user": "Onbekende_Gebruiker",
+        "status": "blocked",
+        "overtredingen": [
+            {
+                "rule_id": "financial.iban_flexible",
+                "category": "financial"
+            },
+            {
+                "rule_id": "financial.iban_eu",
+                "category": "financial"
+            },
+            {
+                "rule_id": "ner.en.person",
+                "category": "name"
+            }
+        ]
+    }
+]

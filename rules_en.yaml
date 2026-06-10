@@ -1,0 +1,98 @@
+version: 1
+language: en
+categories:
+  ssn:
+    severity: high
+    rules:
+      - id: ssn.us
+        pattern: \b\d{3}-\d{2}-\d{4}\b
+        explanation: Contains a US Social Security Number (SSN).
+      - id: ssn.uk_nino
+        pattern: \b[A-CEGHJ-PR-TW-Z][A-CEGHJ-NPR-TW-Z]\s?\d{2}\s?\d{2}\s?\d{2}\s?[A-D]\b
+        explanation: Contains a UK National Insurance Number (NINO).
+
+  phone:
+    severity: medium
+    rules:
+      - id: phone.us_ca
+        pattern: \b(?:\+?1[-. ]?)?\(?([0-9]{3})\)?[-. ]?([0-9]{3})[-. ]?([0-9]{4})\b
+        explanation: Contains a US or Canadian telephone number.
+      - id: phone.uk
+        pattern: \b(?:(?:\+44\s?|0)7\d{3}\s?\d{6})\b|\b(?:(?:\+44\s?|0)(?:1|2|3|5)\d{2,4}\s?\d{5,8})\b
+        explanation: Contains a UK landline or mobile telephone number.
+      - id: phone.intl_generic
+        pattern: \b\+\d{1,3}[-. ]?\(?\d{1,4}\)?[-. ]?\d{2,4}[-. ]?\d{2,4}[-. ]?\d{2,4}\b
+        explanation: Contains an international formatted phone number.
+
+  address:
+    severity: medium
+    rules:
+      - id: address.us_zip
+        pattern: (?i)\b(?:zip|postcode|postal|code)[:\s-]*\d{5}(?:-\d{4})?\b
+        explanation: Contains a US ZIP code structure with context.
+      - id: address.uk_postcode
+        pattern: (?i)\b[A-Z]{1,2}\d[A-Z0-9]?\s?\d[A-Z]{2}\b
+        explanation: Contains a UK postal code.
+      - id: address.street_suffix_en
+        pattern: (?i)\b(?:\d+\s+)(?:[A-Z][A-Za-z0-9]*\s+){1,2}(?:Street|St|Avenue|Ave|Road|Rd|Lane|Ln|Court|Ct|Boulevard|Blvd)\b
+        explanation: Contains an Anglo-Saxon physical street address profile with a mandatory house number.
+
+  name:
+    severity: high
+    rules:
+      - id: name.salutation_en
+        pattern: (?i)\b(?:Mr|Ms|Mrs|Miss|Dr|Prof|Sir|Lady)\.?\s+[A-Z][a-z]+(?:\s+[A-Z][a-z]+){1,2}\b
+        explanation: Contains an English name with a salutation prefix.
+      - id: name.common_suffix
+        pattern: \b[A-Z][a-z]+\s+[A-Z][a-z]+\s+(?:Jr|Sr|III|IV|PhD|MD)\b
+        explanation: Contains a name ending with a professional or generational suffix.
+      - id: name.context_direct
+        # Strikte woordgrenzen rondom de indicators voorkomen valse matches op letters in woorden zoals 'practices'
+        pattern: (?i)(?:\bsigned by\b|\breach\b|\bto\b|\bis\b)\s+(?!(?:Machine|Python|Docker|SQL|React|API|Cloud|Science|Computing|Learning|Data))\b([A-Z][a-z]+\s+[A-Z][a-z]+)\b
+        explanation: Detects a capitalised full name following a typical data-leak context.
+
+  email:
+    severity: medium
+    rules:
+      - id: email.basic
+        pattern: (?i)\b[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}\b
+        explanation: Contains an email address.
+
+  company:
+    severity: medium
+    rules:
+      - id: company.inc_llc
+        pattern: (?i)\b[A-Z][A-Za-z0-9\s&]+(?:\s+|\s*,\s*)(?:Inc|LLC|Ltd|Corp|Corporation|Limited)\.?\b
+        explanation: Contains an English corporate or business legal structure entity (Inc/LLC/Ltd).
+      - id: company.ein
+        pattern: \b\d{2}-\d{7}\b
+        explanation: Contains a US Employer Identification Number (EIN).
+
+  financial:
+    severity: high
+    rules:
+      - id: financial.aba_routing
+        pattern: \b(?:0[1-9]|[1-2]\d|3[0-2])\d{7}\b
+        explanation: Contains a US ABA Bank Routing Number.
+      - id: financial.uk_sort_code
+        pattern: \b\d{2}-\d{2}-\d{2}\b
+        explanation: Contains a UK bank Sort Code.
+      - id: financial.tax_id
+        pattern: (?i)(?:tax\s?id|tin|ein)[\s:-]*\d{2}-\d{7}\b
+        explanation: Contains a US Tax Identification Number context indicator.
+      - id: financial.iban_eu
+        pattern: \b(?:NL|DE|FR|IE|GB)\d{2}(?:\s?[A-Z0-9]{4}){2,5}(?:\s?[A-Z0-9]{1,4})?\b
+        explanation: Contains a European International Bank Account Number (IBAN).
+      - id: financial.credit_card
+        pattern: \b(?:\d{4}[- ]?){3}\d{4}\b
+        explanation: Contains a Credit Card number profile.
+
+  credentials:
+    severity: critical
+    rules:
+      - id: credentials.aws_key
+        pattern: \bAKIA[A-Z0-9]{16}\b
+        explanation: Contains an AWS Access Key ID.
+      - id: credentials.generic_secret
+        pattern: (?i)(?:secret|token|password|passwd|pwd)[\s=:'"]+[A-Za-z0-9_\-]{16,64}
+        explanation: Contains an alphanumeric authentication credential string.
